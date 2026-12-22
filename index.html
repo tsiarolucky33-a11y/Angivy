@@ -41,8 +41,7 @@
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
       padding: 14px 16px;
-      background: rgba(11, 15, 23, 0.86);
-      backdrop-filter: blur(14px);
+      background: rgba(11, 15, 23, 0.9);
       border-bottom: 1px solid var(--border);
     }
 
@@ -62,24 +61,18 @@
     }
     .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success); }
 
-    /* Admin Broadcast Banner */
     .admin-banner {
-      margin: 10px 16px 0;
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-size: 0.84rem;
-      font-weight: 600;
-      background: rgba(255, 122, 0, 0.14);
-      border: 1px solid rgba(255, 122, 0, 0.4);
-      color: #ffd0a0;
-      display: none;
+      margin: 10px 16px 0; padding: 10px 14px; border-radius: 12px;
+      font-size: 0.84rem; font-weight: 600;
+      background: rgba(255, 122, 0, 0.14); border: 1px solid rgba(255, 122, 0, 0.4);
+      color: #ffd0a0; display: none;
     }
     .admin-banner.show { display: block; }
 
     .toast {
-      margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px; font-size: 0.88rem;
+      margin: 12px 16px 0; padding: 12px 14px; border-radius: 14px; font-size: 0.86rem;
       display: none; align-items: center; justify-content: space-between; gap: 10px;
-      border: 1px solid var(--border); background: var(--surface-2);
+      border: 1px solid var(--border); background: var(--surface-2); word-break: break-word;
     }
     .toast.show { display: flex; }
     .toast.error { border-color: rgba(255, 71, 87, 0.5); color: #ff9aa3; }
@@ -88,7 +81,7 @@
     .content { flex: 1; padding: 16px 16px 92px; }
     .hidden { display: none !important; }
 
-    .auth-wrap { min-height: calc(100dvh - 80px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
+    .auth-wrap { min-height: calc(100dvh - 110px); display: flex; flex-direction: column; justify-content: center; gap: 18px; }
     .hero-card {
       padding: 22px 20px; border-radius: var(--radius);
       background: linear-gradient(155deg, rgba(0, 229, 255, 0.1), rgba(255, 45, 120, 0.08)), var(--surface);
@@ -132,4 +125,7 @@
     .progress-wrap { margin-top: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 14px; }
     .progress-labels { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 8px; }
     .progress-bar { height: 11px; border-radius: 999px; overflow: hidden; display: flex; background: var(--bg); }
-    .bar-a { background: linear-gradient
+    .bar-a { background: linear-gradient(90deg, var(--pink), var(--orange)); width: 50%; transition: width 0.45s ease; }
+    .bar-b { background: linear-gradient(90deg, var(--cyan), #3b82f6); width: 50%; transition: width 0.45s ease; }
+
+    .arena-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
