@@ -39,7 +39,7 @@
       position: sticky; top: 0; z-index: 20;
       display: flex; align-items: center; justify-content: space-between;
       padding: 12px 14px;
-      background: rgba(11, 15, 23, 0.94);
+      background: rgba(11, 15, 23, 0.96);
       border-bottom: 1px solid var(--border);
     }
 
@@ -76,136 +76,74 @@
     .toast.error { border-color: rgba(255, 71, 87, 0.55); color: #ff9aa3; }
     .toast.success { border-color: rgba(22, 214, 138, 0.5); color: #8af5c8; }
 
-    .content { flex: 1; padding: 10px 12px 86px; }
+    .content { flex: 1; padding: 12px; padding-bottom: 88px; display: flex; flex-direction: column; }
     .hidden { display: none !important; }
 
-    .auth-wrap { display: flex; flex-direction: column; gap: 14px; padding-top: 8px; }
+    /* Auth centré tsara eo afovoany */
+    .auth-wrap {
+      flex: 1;
+      min-height: calc(100vh - 96px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
     .hero-card {
+      width: 100%;
       padding: 18px; border-radius: var(--radius);
       background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow);
+      text-align: center;
     }
     .hero-badge { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--orange); font-weight: 700; margin-bottom: 6px; }
-    .hero-card h1 { margin: 0 0 6px; font-size: 1.45rem; }
-    .hero-card p { margin: 0; color: var(--muted); font-size: 0.9rem; line-height: 1.4; }
+    .hero-card h1 { margin: 0 0 6px; font-size: 1.4rem; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 0.88rem; line-height: 1.4; }
 
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; box-shadow: var(--shadow); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); width: 100%; }
     .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px; border-radius: 12px; background: var(--bg); margin-bottom: 14px; }
-    .tab-btn { border: 0; background: transparent; color: var(--muted); padding: 9px; border-radius: 9px; font-weight: 700; cursor: pointer; }
+    .tab-btn { border: 0; background: transparent; color: var(--muted); padding: 10px; border-radius: 9px; font-weight: 700; font-size: 0.9rem; cursor: pointer; touch-action: manipulation; }
     .tab-btn.active { background: var(--surface-2); color: var(--text); box-shadow: inset 0 0 0 1px rgba(0, 229, 255, 0.35); }
 
-    .field { margin-bottom: 11px; }
+    .field { margin-bottom: 12px; }
     .field label { display: block; font-size: 0.8rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    .input, .select { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.94rem; outline: none; }
+    .input, .select { width: 100%; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 0.95rem; outline: none; }
     .input:focus, .select:focus { border-color: var(--cyan); }
 
-    .btn { width: 100%; border: 0; border-radius: 12px; padding: 11px 14px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn { width: 100%; border: 0; border-radius: 12px; padding: 11px 13px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; touch-action: manipulation; }
     .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, var(--cyan), #2b8cff); color: #061018; }
     .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
     .btn-danger { background: rgba(255, 71, 87, 0.16); color: #ff8a94; border: 1px solid rgba(255, 71, 87, 0.35); }
 
-    /* Feed VS mi-scroll */
-    .feed-list {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-      scroll-behavior: smooth;
-    }
+    .feed-list { display: flex; flex-direction: column; gap: 18px; scroll-behavior: smooth; width: 100%; }
+    .battle-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px; box-shadow: var(--shadow); scroll-margin-top: 66px; }
+    .battle-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .owner-badge { font-size: 0.82rem; font-weight: 800; color: var(--cyan); }
+    .cat-pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; background: rgba(255, 122, 0, 0.15); color: #ffb066; }
+    .battle-title { margin: 0 0 8px; font-size: 1.02rem; font-weight: 800; }
 
-    .battle-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 10px;
-      box-shadow: var(--shadow);
-      scroll-margin-top: 66px;
-    }
-
-    .battle-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
-    .owner-badge {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--cyan);
-    }
-
-    .cat-pill {
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(255, 122, 0, 0.15);
-      color: #ffb066;
-    }
-
-    .battle-title {
-      margin: 0 0 8px;
-      font-size: 1.02rem;
-      font-weight: 800;
-    }
-
-    /* VS ambony sy ambany mifanakaiky */
-    .arena-stack {
+    /* VS mifanakaiky gauche / droite */
+    .arena-grid {
       position: relative;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
     }
-
-    .photo-card {
-      position: relative;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0d1320;
-      border: 1px solid var(--border);
-    }
-
-    .photo-card img {
-      width: 100%;
-      height: 225px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .photo-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 9px 11px;
-      background: linear-gradient(to top, rgba(8, 11, 18, 0.92), transparent);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .photo-tag { font-size: 0.78rem; font-weight: 700; }
+    .photo-card { position: relative; border-radius: 12px; overflow: hidden; background: #0d1320; border: 1px solid var(--border); }
+    .photo-card img { width: 100%; height: 260px; object-fit: cover; display: block; }
+    .photo-overlay { position: absolute; inset: auto 0 0 0; padding: 8px; background: linear-gradient(to top, rgba(8, 11, 18, 0.94), transparent); display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+    .photo-tag { font-size: 0.75rem; font-weight: 800; }
 
     .vs-divider {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 4;
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: 0.78rem;
-      color: #fff;
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 4;
+      width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center;
+      font-weight: 900; font-size: 0.74rem; color: #fff;
       background: linear-gradient(135deg, var(--pink), var(--orange));
-      border: 2px solid var(--bg);
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
-      pointer-events: none;
+      border: 2px solid var(--bg); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.65); pointer-events: none;
     }
 
-    .vote-btn { border: 0; border-radius: 999px; padding: 7px 13px; font-weight: 800; font-size: 0.88rem; cursor: pointer; }
+    .vote-btn { border: 0; border-radius: 999px; padding: 6px 10px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
     .vote-kiss { background: linear-gradient(135deg, var(--pink), var(--orange)); color: #fff; }
     .vote-heart { background: linear-gradient(135deg, #ff3b5c, #ff8a00); color: #fff; }
 
@@ -215,19 +153,14 @@
     .bar-a { background: linear-gradient(90deg, var(--pink), var(--orange)); width: 50%; transition: width 0.35s ease; }
     .bar-b { background: linear-gradient(90deg, var(--cyan), #3b82f6); width: 50%; transition: width 0.35s ease; }
 
-    .card-actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 7px;
-      margin-top: 8px;
-    }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; margin-top: 8px; }
 
     .upload-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .dropzone { border: 1.5px dashed rgba(0, 229, 255, 0.38); border-radius: 14px; background: var(--bg); min-height: 135px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; cursor: pointer; }
     .dropzone img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
     .dropzone span { font-size: 0.78rem; color: var(--muted); font-weight: 600; z-index: 1; }
 
-    .list { display: flex; flex-direction: column; gap: 9px; }
+    .list { display: flex; flex-direction: column; gap: 9px; width: 100%; }
     .row-card { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 13px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
     .rank { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; font-weight: 800; background: var(--surface-2); color: var(--cyan); }
     .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0; }
@@ -280,7 +213,7 @@
         <div class="hero-card">
           <div class="hero-badge">Angivy MG · Photo Battle</div>
           <h1>Midira aloha vao mifidy</h1>
-          <p>Sary 2 mifanakaiky ambony sy ambany — ifidianao amin'ny 💋 na ❤️. Scroll-eo midina hijerena ny VS manaraka.</p>
+          <p>Sary 2 mifanakaiky havia sy havanana — ifidianao amin'ny 💋 na ❤️.</p>
         </div>
 
         <div class="card">
@@ -288,18 +221,18 @@
             <button id="tabLogin" class="tab-btn active" type="button">Connexion</button>
             <button id="tabRegister" class="tab-btn" type="button">Inscription</button>
           </div>
-          <form id="authForm">
+          <form id="authForm" novalidate>
             <div class="field">
               <label for="authPseudo">Pseudo</label>
-              <input id="authPseudo" class="input" type="text" required minlength="3" placeholder="ohatra: akazeim_mg" />
+              <input id="authPseudo" class="input" type="text" placeholder="ohatra: akazeim_mg" autocomplete="username" />
             </div>
             <div class="field">
               <label for="authPassword">Mot de passe</label>
-              <input id="authPassword" class="input" type="password" required minlength="6" placeholder="Farafahakeliny 6 litera" />
+              <input id="authPassword" class="input" type="password" placeholder="Farafahakeliny 4 litera" autocomplete="current-password" />
             </div>
             <div id="confirmField" class="field hidden">
               <label for="authConfirm">Confirmer le mot de passe</label>
-              <input id="authConfirm" class="input" type="password" minlength="6" placeholder="Avereno ny mot de passe" />
+              <input id="authConfirm" class="input" type="password" placeholder="Avereno ny mot de passe" autocomplete="new-password" />
             </div>
             <button id="authSubmit" class="btn btn-primary" type="submit">Se connecter</button>
           </form>
@@ -318,12 +251,12 @@
             <div class="upload-grid">
               <label class="dropzone" for="fileA">
                 <img id="previewA" class="hidden" alt="Aperçu A" />
-                <span id="textA">+ Sary 1 (💋)</span>
+                <span id="textA">+ Sary Gauche (💋)</span>
                 <input id="fileA" type="file" accept="image/*" hidden required />
               </label>
               <label class="dropzone" for="fileB">
                 <img id="previewB" class="hidden" alt="Aperçu B" />
-                <span id="textB">+ Sary 2 (❤️)</span>
+                <span id="textB">+ Sary Droite (❤️)</span>
                 <input id="fileB" type="file" accept="image/*" hidden required />
               </label>
             </div>
@@ -410,7 +343,6 @@
       var compressedA = null;
       var compressedB = null;
       var dbReadyPromise = null;
-      var battlesCache = [];
 
       function $(id) { return document.getElementById(id); }
 
@@ -594,6 +526,7 @@
         $("tabLogin").classList.toggle("active", mode === "login");
         $("tabRegister").classList.toggle("active", mode === "register");
         $("confirmField").classList.toggle("hidden", mode !== "register");
+        $("authConfirm").value = "";
         $("authSubmit").textContent = mode === "login" ? "Se connecter" : "Créer mon compte";
         hideToast();
       }
@@ -603,25 +536,31 @@
 
       $("authForm").addEventListener("submit", function (e) {
         e.preventDefault();
-        var pseudo = $("authPseudo").value.trim().toLowerCase();
+        var pseudo = $("authPseudo").value.trim().toLowerCase().replace(/^@+/, "");
         var password = $("authPassword").value;
         var confirm = $("authConfirm").value;
-        if (authMode === "register" && password !== confirm) {
-          showToast("Tsy mitovy ny mot de passe.", "error");
-          return;
-        }
+
+        if (pseudo.length < 3) return showToast("Pseudo: farafahakeliny 3 litera.", "error");
+        if (password.length < 4) return showToast("Mot de passe: farafahakeliny 4 litera.", "error");
+        if (authMode === "register" && password !== confirm) return showToast("Tsy mitovy ny mot de passe.", "error");
+
         $("authSubmit").disabled = true;
+        hideToast();
+
         hashPassword(password).then(function (hash) {
           if (authMode === "register") {
-            var id = makeId("u");
-            return tursoQuery(
-              "INSERT INTO users (id, pseudo, password_hash, role, created_at) VALUES (?, ?, ?, 'user', ?)",
-              [id, pseudo, hash, Date.now()]
-            ).then(function () {
-              var user = { id: id, pseudo: pseudo, role: "user" };
-              setUser(user);
-              enterApp(user);
-              showToast("Voarakitra ny kaonty!", "success");
+            return tursoQuery("SELECT id FROM users WHERE pseudo = ? LIMIT 1", [pseudo]).then(function (exists) {
+              if (exists.length) throw new Error("Efa misy io pseudo io. Safidio 'Connexion'.");
+              var id = makeId("u");
+              return tursoQuery(
+                "INSERT INTO users (id, pseudo, password_hash, role, created_at) VALUES (?, ?, ?, 'user', ?)",
+                [id, pseudo, hash, Date.now()]
+              ).then(function () {
+                var user = { id: id, pseudo: pseudo, role: "user" };
+                setUser(user);
+                enterApp(user);
+                showToast("Voarakitra ny kaonty @" + pseudo + "!", "success");
+              });
             });
           } else {
             return tursoQuery(
@@ -635,7 +574,7 @@
             });
           }
         }).catch(function (err) {
-          showToast(err.message || "Error auth", "error");
+          showToast(err && err.message ? err.message : "Olana connexion DB.", "error");
         }).finally(function () {
           $("authSubmit").disabled = false;
         });
@@ -647,15 +586,14 @@
         tursoQuery(
           "SELECT b.*, u.pseudo AS owner_pseudo FROM battles b LEFT JOIN users u ON u.id = b.owner_id WHERE b.status = 'approved' ORDER BY b.created_at DESC LIMIT 30"
         ).then(function (battles) {
-          battlesCache = battles || [];
-          if (!battlesCache.length) {
+          if (!battles.length) {
             $("arenaFeed").innerHTML = '<div class="card">Mbola tsy misy VS. Mandehana ao amin\'ny Publier!</div>';
             return;
           }
           return tursoQuery("SELECT battle_id, choice FROM votes WHERE user_id = ?", [user.id]).then(function (voteRows) {
             var votedMap = {};
             for (var i = 0; i < voteRows.length; i++) votedMap[voteRows[i].battle_id] = voteRows[i].choice;
-            renderFeed(battlesCache, votedMap);
+            renderFeed(battles, votedMap);
           });
         }).catch(function (err) {
           showToast(err.message || "Error feed", "error");
@@ -682,7 +620,7 @@
                 '<span class="cat-pill">' + escapeHtml(b.category) + '</span>' +
               '</div>' +
               '<h3 class="battle-title">' + escapeHtml(b.title) + '</h3>' +
-              '<div class="arena-stack">' +
+              '<div class="arena-grid">' +
                 '<div class="photo-card">' +
                   '<img src="' + escapeHtml(b.photo_a_url) + '" alt="Sary A" />' +
                   '<div class="photo-overlay">' +
@@ -729,7 +667,6 @@
           if (targetEl) targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
           return;
         }
-
         if (btn.dataset.share) {
           var text = 'Angivy MG — Mifidiana amin\'ny VS "' + btn.dataset.share + '"';
           if (navigator.share) navigator.share({ title: "Angivy MG", text: text }).catch(function () {});
@@ -737,11 +674,171 @@
           showToast("Nadika ny rohy.", "success");
           return;
         }
-
         if (btn.dataset.report) {
           reportTargetBattleId = btn.dataset.report;
           $("reportModal").classList.add("show");
           return;
         }
+        if (btn.dataset.vote) {
+          var card = btn.closest(".battle-card");
+          if (card) castVote(card.dataset.battleId, card.dataset.ownerId, btn.dataset.vote);
+        }
+      });
 
-        if
+      function castVote(battleId, ownerId, choice) {
+        var user = getUser();
+        if (!user) return;
+        syncWithAdmin().then(function (ok) {
+          if (!ok) return;
+          return tursoQuery(
+            "INSERT INTO votes (id, battle_id, user_id, choice, created_at) VALUES (?, ?, ?, ?, ?)",
+            [makeId("v"), battleId, user.id, choice, Date.now()]
+          ).then(function () {
+            var sql = choice === "A"
+              ? "UPDATE battles SET votes_a = votes_a + 1 WHERE id = ?"
+              : "UPDATE battles SET votes_b = votes_b + 1 WHERE id = ?";
+            return tursoQuery(sql, [battleId]);
+          }).then(function () {
+            if (!ownerId) return null;
+            return tursoQuery("UPDATE users SET reactions = reactions + 1 WHERE id = ?", [ownerId]).catch(function () {});
+          }).then(function () {
+            showToast("Voaray ny safidinao!", "success");
+            loadFeed();
+          });
+        }).catch(function (err) {
+          showToast("Efa nandatsa-bato ianao na nisy olana: " + err.message, "error");
+        });
+      }
+
+      $("cancelReportBtn").addEventListener("click", function () { $("reportModal").classList.remove("show"); });
+      $("reportForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var user = getUser();
+        if (!user || !reportTargetBattleId) return;
+        tursoQuery(
+          "INSERT INTO reports (id, battle_id, reporter_id, reason, status, created_at) VALUES (?, ?, ?, ?, 'open', ?)",
+          [makeId("r"), reportTargetBattleId, user.id, $("reportReason").value, Date.now()]
+        ).then(function () {
+          $("reportModal").classList.remove("show");
+          showToast("Voaray ny signalement.", "success");
+        }).catch(function (err) { showToast(err.message, "error"); });
+      });
+
+      function compressImage(file, maxDim, quality) {
+        maxDim = maxDim || 800;
+        quality = quality || 0.7;
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var img = new Image();
+            img.onload = function () {
+              var scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+              var canvas = document.createElement("canvas");
+              canvas.width = Math.round(img.width * scale);
+              canvas.height = Math.round(img.height * scale);
+              canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+              resolve(canvas.toDataURL("image/jpeg", quality));
+            };
+            img.onerror = reject;
+            img.src = reader.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      $("fileA").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        compressImage(f).then(function (d) {
+          compressedA = d;
+          $("previewA").src = d; $("previewA").classList.remove("hidden"); $("textA").textContent = "Sary Gauche vonona";
+        });
+      });
+
+      $("fileB").addEventListener("change", function (e) {
+        var f = e.target.files && e.target.files[0];
+        if (!f) return;
+        compressImage(f).then(function (d) {
+          compressedB = d;
+          $("previewB").src = d; $("previewB").classList.remove("hidden"); $("textB").textContent = "Sary Droite vonona";
+        });
+      });
+
+      $("uploadForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var user = getUser();
+        if (!user || !compressedA || !compressedB) return showToast("Safidio ny sary roa.", "error");
+        $("uploadSubmit").disabled = true;
+        syncWithAdmin().then(function (ok) {
+          if (!ok) return;
+          var now = Date.now();
+          return tursoQuery(
+            "INSERT INTO battles (id, owner_id, title, category, photo_a_url, photo_b_url, status, ends_at, created_at) VALUES (?, ?, ?, ?, ?, ?, 'approved', ?, ?)",
+            [makeId("b"), user.id, $("uploadTitle").value.trim(), $("uploadCategory").value, compressedA, compressedB, now + 86400000, now]
+          ).then(function () {
+            $("uploadForm").reset();
+            $("previewA").classList.add("hidden"); $("previewB").classList.add("hidden");
+            $("textA").textContent = "+ Sary Gauche (💋)"; $("textB").textContent = "+ Sary Droite (❤️)";
+            compressedA = null; compressedB = null;
+            switchView("arenaView");
+            showToast("Navoaka ny VS-nao @" + user.pseudo + "!", "success");
+          });
+        }).catch(function (err) {
+          showToast(err.message, "error");
+        }).finally(function () {
+          $("uploadSubmit").disabled = false;
+        });
+      });
+
+      function loadLeaderboard() {
+        tursoQuery("SELECT pseudo, wins, streak, reactions FROM users ORDER BY reactions DESC, wins DESC LIMIT 20").then(function (rows) {
+          if (!rows.length) { $("leaderList").innerHTML = '<div class="card">Mbola tsy misy classement.</div>'; return; }
+          var html = "";
+          for (var i = 0; i < rows.length; i++) {
+            var r = rows[i];
+            html += '<div class="row-card"><div style="display:flex;align-items:center;gap:10px;"><div class="rank">#' + (i + 1) + '</div><div><div style="font-weight:700;">@' + escapeHtml(r.pseudo) + '</div><div style="font-size:0.76rem;color:var(--muted);">' + r.wins + ' wins · Streak ' + r.streak + '</div></div></div><div style="font-weight:800;color:var(--pink);">💋 ' + r.reactions + '</div></div>';
+          }
+          $("leaderList").innerHTML = html;
+        }).catch(function (err) { showToast(err.message, "error"); });
+      }
+
+      function loadProfile() {
+        var user = getUser();
+        if (!user) return;
+        $("profilePseudo").textContent = "@" + user.pseudo;
+        tursoQuery("SELECT wins, reactions FROM users WHERE id = ? LIMIT 1", [user.id]).then(function (uRows) {
+          return tursoQuery("SELECT title, status FROM battles WHERE owner_id = ? ORDER BY created_at DESC LIMIT 15", [user.id]).then(function (bRows) {
+            $("statBattles").textContent = String(bRows.length);
+            $("statWins").textContent = String((uRows[0] && uRows[0].wins) || 0);
+            $("statReactions").textContent = String((uRows[0] && uRows[0].reactions) || 0);
+            if (!bRows.length) { $("myBattlesList").innerHTML = '<div class="card">Mbola tsy nandefa duel ianao.</div>'; return; }
+            var html = "";
+            for (var i = 0; i < bRows.length; i++) {
+              var b = bRows[i];
+              html += '<div class="row-card"><div style="font-weight:700;">' + escapeHtml(b.title) + '</div><span class="status-badge status-' + escapeHtml(b.status) + '">' + escapeHtml(b.status) + '</span></div>';
+            }
+            $("myBattlesList").innerHTML = html;
+          });
+        }).catch(function (err) { showToast(err.message, "error"); });
+      }
+
+      $("logoutBtn").addEventListener("click", function () {
+        clearUser();
+        hideAllMainViews();
+        $("authView").classList.remove("hidden");
+      });
+
+      var navBtns = document.querySelectorAll(".nav-btn");
+      for (var n = 0; n < navBtns.length; n++) navBtns[n].addEventListener("click", function () { switchView(this.dataset.view); });
+      $("toastClose").addEventListener("click", hideToast);
+
+      var existing = getUser();
+      if (existing) enterApp(existing);
+      else $("authView").classList.remove("hidden");
+
+      ensureDatabase().then(function () { return syncWithAdmin(); }).catch(function () {});
+    })();
+  </script>
+</body>
+</html>
